@@ -20,7 +20,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const res = await login("api/auth/login"); // ✅ calls POST /api/auth/login
+      const res = await login(formData); // ✅ calls POST /api/auth/login
 
       // ✅ token must exist in response
       if (!res?.token) {

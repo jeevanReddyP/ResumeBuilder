@@ -72,5 +72,12 @@ export const deleteResume = (id) =>
 export const getMyResumes = () =>
   API.get("/resume/me").then((res) => res.data);
 
+export const downloadResume = (id, templateId = "classic", theme = "light") =>
+  API.get(`/resume/${id}/download`, {
+    params: { templateId, theme },
+    responseType: "blob",
+  });
+
+
 
 export default API;
